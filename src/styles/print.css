@@ -1,0 +1,68 @@
+@media print {
+  html {
+    color-scheme: light;
+    background: #ffffff;
+  }
+
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+
+  nav,
+  .mobile-bottom-bar,
+  .status-toast,
+  .app-hero,
+  .score-header-editor,
+  .notes-editor,
+  .row-controls,
+  .row-resize-handle,
+  .editor-actions,
+  button {
+    display: none !important;
+  }
+
+  main {
+    max-width: none !important;
+    padding: 0 !important;
+  }
+
+  .score-editor-shell {
+    border: 0 !important;
+    background: #ffffff !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+  }
+
+  .score-editor-title {
+    display: none !important;
+  }
+
+  .score-paper {
+    overflow: visible !important;
+    border-radius: 0 !important;
+    background: #ffffff !important;
+    color: #000000 !important;
+    padding: 0 !important;
+  }
+
+  .score-paper-inner {
+    min-width: 0 !important;
+    max-width: none !important;
+    width: 100% !important;
+  }
+
+  input,
+  textarea {
+    background: transparent !important;
+    color: #000000 !important;
+    -webkit-text-fill-color: #000000 !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    outline: 0 !important;
+  }
+
+  textarea {
+    resize: none !important;
+  }
+}

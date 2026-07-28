@@ -1,0 +1,27 @@
+{
+  "indexes": [
+    {
+      "collectionGroup": "officialScores",
+      "queryScope": "COLLECTION",
+      "fields": [
+        {
+          "fieldPath": "libraryType",
+          "order": "ASCENDING"
+        },
+        {
+          "fieldPath": "visibility",
+          "order": "ASCENDING"
+        },
+        {
+          "fieldPath": "lineSearchEnabled",
+          "order": "ASCENDING"
+        },
+        {
+          "fieldPath": "searchTerms",
+          "arrayConfig": "CONTAINS"
+        }
+      ]
+    }
+  ],
+  "fieldOverrides": []
+}

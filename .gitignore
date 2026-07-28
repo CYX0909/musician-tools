@@ -1,0 +1,16 @@
+node_modules/
+dist/
+.env
+.env.*
+!.env.example
+functions/.env
+functions/.env.*
+!functions/.env.example
+functions/node_modules/
+*.pem
+*.p12
+*.key
+*.keystore
+*.mobileprovision
+.firebase/
+.DS_Store

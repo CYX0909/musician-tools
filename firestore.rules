@@ -1,0 +1,53 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function ownUser(userId) {
+      return signedIn() && request.auth.uid == userId;
+    }
+
+    function currentProfile() {
+      return get(/databases/$(database)/documents/users/$(request.auth.uid));
+    }
+
+    function isAdmin() {
+      return signedIn()
+        && currentProfile().data.role == 'admin'
+        && currentProfile().data.status == 'active';
+    }
+
+    function isOfficial() {
+      return signedIn()
+        && currentProfile().data.status == 'active'
+        && (currentProfile().data.role == 'admin'
+          || currentProfile().data.role == 'official');
+    }
+
+    match /users/{userId} {
+      allow create: if ownUser(userId)
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.email == request.auth.token.email
+        && request.resource.data.role == 'normal'
+        && request.resource.data.status == 'active';
+      allow get: if ownUser(userId) || isAdmin();
+      allow list: if isAdmin();
+      allow update: if isAdmin()
+        || (ownUser(userId)
+          && request.resource.data.diff(resource.data).affectedKeys()
+            .hasOnly(['displayName', 'updatedAt']));
+      allow delete: if isAdmin();
+    }
+
+    match /officialScores/{songId} {
+      allow get, list: if resource.data.libraryType == 'official'
+        && resource.data.visibility == 'public'
+        && resource.data.lineSearchEnabled == true;
+      allow create, update, delete: if isOfficial()
+        && request.resource.data.libraryType == 'official';
+    }
+  }
+}
