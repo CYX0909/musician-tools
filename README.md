@@ -1,5 +1,7 @@
 # Musician Tools / 樂手工具
 
+製作單位：CYX STUDIO
+
 **Musician Tools** 是一款專為樂手、音樂製作人、詞曲創作者與敬拜團設計的響應式線上和弦製譜系統。
 
 本專案主打 **黑金風格介面、4 欄和弦格、手機友善操作、Google Docs 防跑版複製、Google Drive 雲端儲存、官方樂譜庫與未來 LINE Official Account 查譜功能**。
