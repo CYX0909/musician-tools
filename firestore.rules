@@ -46,8 +46,11 @@ service cloud.firestore {
       allow get, list: if resource.data.libraryType == 'official'
         && resource.data.visibility == 'public'
         && resource.data.lineSearchEnabled == true;
-      allow create, update, delete: if isOfficial()
+      allow create, update: if isOfficial()
         && request.resource.data.libraryType == 'official';
+      // request.resource is null on delete, so check the stored document.
+      allow delete: if isOfficial()
+        && resource.data.libraryType == 'official';
     }
   }
 }
