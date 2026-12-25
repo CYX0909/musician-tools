@@ -375,8 +375,10 @@ function App() {
     showToast({ type: "success", message: "已開啟樂譜" });
   }
 
-  function EditorPage() {
-    return (
+  // Keep this as a JSX element, not a nested component: a component defined
+  // inside App gets a new identity on every render, which remounts the editor
+  // and drops input focus after each keystroke.
+  const editorPage = (
       <main className="mx-auto w-full max-w-6xl px-4 pb-28 pt-8 sm:px-6 md:pb-8 lg:px-8">
         <section className="app-hero rounded-lg border border-gold/20 bg-panelBlack p-6 shadow-2xl shadow-black/30 sm:p-8">
           <p className="text-sm font-semibold uppercase text-gold">
@@ -410,8 +412,7 @@ function App() {
           <NotesSection notes={score.notes} onNotesChange={handleNotesChange} />
         </div>
       </main>
-    );
-  }
+  );
 
   return (
     <div className="min-h-screen bg-deepBlack text-softWhite">
@@ -565,7 +566,7 @@ function App() {
       </nav>
 
       <Routes>
-        <Route element={<EditorPage />} path="/" />
+        <Route element={editorPage} path="/" />
         <Route element={<PublicSongPage />} path="/songs/:songId" />
         <Route element={<LoginPage showToast={showToast} />} path="/login" />
         <Route element={<RegisterPage showToast={showToast} />} path="/register" />
